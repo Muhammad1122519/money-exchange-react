@@ -1,0 +1,274 @@
+/* ============================================
+   App.css — FX Live Rates Dashboard
+   Professional Upgrade — Drop-in Replacement
+   ============================================ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* ── 1. Design Tokens ─────────────────────── */
+:root {
+  --bg-base:        #050d1a;
+  --bg-card:        rgba(8, 20, 42, 0.75);
+  --bg-row-hover:   rgba(0, 212, 255, 0.04);
+
+  /* Brand colors */
+  --accent-cyan:    #00d4ff;
+  --accent-gold:    #f5c842;
+  --accent-green:   #00e5a0;
+  --accent-purple:  #a259ff;
+
+  /* Text */
+  --text-primary:   #e8f4ff;
+  --text-muted:     #4a6a8a;
+  --text-label:     #3a5a7a;
+
+  /* Border */
+  --border-subtle:  rgba(0, 212, 255, 0.08);
+  --border-glow:    rgba(0, 212, 255, 0.25);
+
+  /* Currency accent colors */
+  --clr-usd:        #00d4ff;   /* cyan  — dollar blue */
+  --clr-eur:        #a259ff;   /* purple — euro prestige */
+  --clr-gbp:        #f5c842;   /* gold   — sterling */
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+/* ── 2. Body & Background ─────────────────── */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-base);
+
+  /* Deep space mesh — three-point gradient */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%,   rgba(0, 120, 180, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 100%,  rgba(100, 30, 200, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,   rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+  background-attachment: fixed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+
+  /* Subtle grid texture */
+  background-size: 100% 100%, 100% 100%, 40px 40px;
+}
+
+/* Animated grid lines behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 3. Card Container ────────────────────── */
+.fx-container {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 480px;
+  padding: 44px 40px;
+
+  background: var(--bg-card);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+  border-radius: 28px;
+  border: 1px solid var(--border-subtle);
+
+  /* Layered shadows for depth */
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.06),
+    0 32px 64px -12px rgba(0, 0, 0, 0.7),
+    0 0 80px -20px rgba(0, 212, 255, 0.08);
+
+  /* Slide-up entrance */
+  animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Glowing top edge accent */
+.fx-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  border-radius: 100%;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 4. Title ─────────────────────────────── */
+.fx-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  text-align: center;
+  letter-spacing: -0.5px;
+
+  /* Cyan-to-purple gradient text */
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, #60a5fa 40%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtitle / tagline under title */
+.fx-title::after {
+  content: 'Live Exchange Rates • PKR';
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  -webkit-text-fill-color: var(--text-muted);
+  background: none;
+  margin-top: 6px;
+  margin-bottom: 32px;
+}
+
+/* ── 5. Table ─────────────────────────────── */
+.fx-table {
+  width: 100%;
+  border-collapse: collapse;
+  animation: fadeIn 0.5s ease 0.3s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Table header */
+.fx-table th {
+  text-align: left;
+  padding: 8px 14px 14px;
+  color: var(--text-label);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fx-table th.text-right { text-align: right; }
+
+/* Divider between rows */
+.fx-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.25s ease;
+  cursor: default;
+}
+
+.fx-table tbody tr:last-child { border-bottom: none; }
+
+.fx-table tbody tr:hover {
+  background: var(--bg-row-hover);
+}
+
+/* Table cells */
+.fx-table td {
+  padding: 18px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  color: var(--text-primary);
+}
+
+/* ── 6. Currency Pair Labels (colored per currency) ── */
+
+/* Default pair cell */
+.fx-table td:first-child {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* USD row — cyan */
+.fx-table tr:nth-child(1) td:first-child { color: var(--clr-usd); }
+.fx-table tr:nth-child(1) .font-mono      { color: var(--clr-usd); text-shadow: 0 0 16px rgba(0, 212, 255, 0.4); }
+
+/* EUR row — purple */
+.fx-table tr:nth-child(2) td:first-child { color: var(--clr-eur); }
+.fx-table tr:nth-child(2) .font-mono      { color: var(--clr-eur); text-shadow: 0 0 16px rgba(162, 89, 255, 0.4); }
+
+/* GBP row — gold */
+.fx-table tr:nth-child(3) td:first-child { color: var(--clr-gbp); }
+.fx-table tr:nth-child(3) .font-mono      { color: var(--clr-gbp); text-shadow: 0 0 16px rgba(245, 200, 66, 0.4); }
+
+/* ── 7. Rate Value ────────────────────────── */
+.font-mono {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+
+.text-right { text-align: right; }
+
+/* ── 8. Loading Screen ────────────────────── */
+.text-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+}
+
+/* Spinner ring */
+.text-center::before {
+  content: '';
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid rgba(0, 212, 255, 0.15);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.text-center p {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin: 0;
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ── 9. Responsive ────────────────────────── */
+@media (max-width: 480px) {
+  .fx-container { padding: 32px 24px; width: 95%; }
+  .fx-title     { font-size: 1.5rem; }
+  .fx-table td  { padding: 14px 10px; }
+}
